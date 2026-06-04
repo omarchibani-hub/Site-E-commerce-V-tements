@@ -1,0 +1,89 @@
+ body {
+      margin: 0;
+      background:#0e0e0e;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 1000px;
+    }
+
+    .login-div {
+      width: 350px;
+      background: #1a1a1a;
+      padding: 35px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+    }
+
+    .login-div input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #0e0e0e;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .login-div input:focus {
+      border: 2px solid rgb(255, 255, 255);
+    }
+
+    .login-div button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #ff0000;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-div button:hover {
+      box-shadow: 0 0 10px rgba(255,0,0,0.6);
+      transform: scale(1.1);
+    }
+
+    .liens {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    .liens a {
+      color: #ff4d4d;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .liens a:hover {
+      text-decoration: underline;
+    }
+    a{
+        text-decoration: none;
+        color: white;
+    }
+      select{  width: 100%;
+        background-color: #0e0e0e;
+        color: white;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 10px;
+      font-weight: bold;
+    margin-top: 8px;}

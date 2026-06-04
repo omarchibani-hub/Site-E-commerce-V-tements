@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign-up - Bankai</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <form action="signup.php" method="POST" id="signup-form">
+    <div class="login-div">
+      <a href="bankaimain.html"><div class="logo">BANKAI</div></a>
+
+      <!-- Error messages -->
+      <div id="signup-errors"></div>
+
+      <!-- ✅ IDs FIXED to match JS -->
+      <input type="text" id="nom" name="nom" placeholder="First Name">
+      <input type="text" id="prenom" name="prenom" placeholder="Last Name">
+      <input type="number" id="age" name="age" placeholder="Age">
+
+      <select id="gender" name="gender">
+        <option value="" disabled selected>Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <input type="email" id="signup-email" name="email" placeholder="Email">
+      <input type="password" id="password" name="password" placeholder="Password">
+      <input type="password" id="signup-confirm" name="confirm" placeholder="Confirm Password">
+
+      <div class="liens">
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+
+      <button type="submit">Sign-up</button>
+    </div>
+  </form>
+
+  <script src="bankai.js"></script>
+</body>
+</html>

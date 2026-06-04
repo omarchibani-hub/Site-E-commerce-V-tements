@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bankai Gym Clothing - Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="shopstyle.css" rel="stylesheet">
+  <style>
+    .cart-wrapper {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: left;
+    }
+
+    .cart-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .cart-title span {
+      color: #9a000d;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: #888;
+      font-size: 20px;
+      margin-top: 80px;
+    }
+
+    .cart-empty a {
+      color: #ff0000;
+      font-weight: bold;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 12px rgba(255,0,0,0.15);
+      transition: box-shadow 0.25s;
+    }
+
+    .cart-item:hover {
+      box-shadow: 0 0 22px rgba(255,0,0,0.35);
+    }
+
+    .cart-item img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      margin: 0 0 4px 0;
+      text-transform: uppercase;
+    }
+
+    .cart-item-info .size-badge {
+      display: inline-block;
+      background: #0e0e0e;
+      border: 1px solid #333;
+      color: #ccc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-info .item-price {
+      color: #ccc;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .cart-item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls button {
+      width: 32px;
+      height: 32px;
+      background: #0e0e0e;
+      color: #fff;
+      border: 1px solid #333;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      line-height: 1;
+    }
+
+    .qty-controls button:hover {
+      background: #ff0000;
+      border-color: #ff0000;
+    }
+
+    .qty-controls span {
+      font-size: 18px;
+      font-weight: bold;
+      min-width: 24px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .item-total {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .remove-btn:hover {
+      color: #ff0000;
+    }
+
+    .cart-summary {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 30px;
+      box-shadow: 0 0 15px rgba(255,0,0,0.2);
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    .cart-summary-row.total {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: #fff;
+      border-top: 1px solid #333;
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+
+    .cart-summary-row.total span:last-child {
+      color: #ff0000;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #ff0000;
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255,0,0,0.4);
+    }
+
+    .checkout-btn:hover {
+      background: #cc0000;
+      box-shadow: 0 0 25px rgba(255,0,0,0.7);
+      transform: scale(1.02);
+    }
+
+    .continue-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .continue-link a {
+      color: #ff0000;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="bankaimain.html">
+    <h1 class="logo">BANKAI<span> 卍解</span></h1>
+  </a>
+  <nav>
+    <span id="cart-count"><img src="shoppingcart.png" alt="Cart"> 0</span>
+    <a href="login.html" class="btn">Login</a>
+    <a href="signup.html" class="btn">Sign-up</a>
+  </nav>
+</header>
+
+<div class="cart-wrapper">
+  <h2 class="cart-title">Your Cart <span>🛒</span></h2>
+  <div id="cart-container"></div>
+</div>
+
+<footer>
+  <samp>2025 Bankai Gym Clothing | All rights reserved</samp>
+</footer>
+
+<script src="bankai.js"></script>
+<script>
+  (function() {
+    var cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+    var container = document.getElementById("cart-container");
+
+    function parsePrice(str) {
+      return parseFloat(str.replace(/[^0-9.]/g, "")) || 0;
+    }
+
+    function saveAndRender() {
+      sessionStorage.setItem("cart", JSON.stringify(cart));
+      var count = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+      sessionStorage.setItem("cartCount", count);
+      var cs = document.getElementById("cart-count");
+      if (cs) cs.innerHTML = '<img src="shoppingcart.png"> ' + count;
+      render();
+    }
+
+    function render() {
+      container.innerHTML = "";
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="cart-empty">Your cart is empty. <a href="shop.html">Continue shopping →</a></div>';
+        return;
+      }
+
+      cart.forEach(function(item, idx) {
+        var unitPrice = parsePrice(item.price);
+        var lineTotal = (unitPrice * item.qty).toFixed(2);
+
+        var div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML =
+          '<img src="' + item.img + '" alt="' + item.name + '">' +
+          '<div class="cart-item-info">' +
+            '<h3>' + item.name + '</h3>' +
+            (item.size ? '<span class="size-badge">Size: ' + item.size + '</span>' : '') +
+            '<div class="item-price">Unit price: ' + item.price + '</div>' +
+          '</div>' +
+          '<div class="cart-item-right">' +
+            '<div class="item-total">$' + lineTotal + '</div>' +
+            '<div class="qty-controls">' +
+              '<button class="dec" data-idx="' + idx + '">−</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button class="inc" data-idx="' + idx + '">+</button>' +
+            '</div>' +
+            '<button class="remove-btn" data-idx="' + idx + '">Remove</button>' +
+          '</div>';
+        container.appendChild(div);
+      });
+
+      // Summary
+      var subtotal = cart.reduce(function(s, i) { return s + parsePrice(i.price) * i.qty; }, 0);
+      var totalItems = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+
+      var summary = document.createElement("div");
+      summary.className = "cart-summary";
+      summary.innerHTML =
+        '<div class="cart-summary-row"><span>Items</span><span>' + totalItems + '</span></div>' +
+        '<div class="cart-summary-row"><span>Subtotal</span><span>$' + subtotal.toFixed(2) + '</span></div>' +
+        '<div class="cart-summary-row"><span>Shipping</span><span>Free</span></div>' +
+        '<div class="cart-summary-row total"><span>Total</span><span>$' + subtotal.toFixed(2) + '</span></div>' +
+        '<button class="checkout-btn">Proceed to Checkout</button>';
+      container.appendChild(summary);
+
+      var continueLink = document.createElement("p");
+      continueLink.className = "continue-link";
+      continueLink.innerHTML = '<a href="shop.html">← Continue Shopping</a>';
+      container.appendChild(continueLink);
+
+      // Bind buttons
+      container.querySelectorAll(".inc").forEach(function(btn) {
+        btn.onclick = function() {
+          cart[+this.dataset.idx].qty++;
+          saveAndRender();
+        };
+      });
+      container.querySelectorAll(".dec").forEach(function(btn) {
+        btn.onclick = function() {
+          var i = +this.dataset.idx;
+          if (cart[i].qty > 1) { cart[i].qty--; }
+          else { cart.splice(i, 1); }
+          saveAndRender();
+        };
+      });
+      container.querySelectorAll(".remove-btn").forEach(function(btn) {
+        btn.onclick = function() {
+          cart.splice(+this.dataset.idx, 1);
+          saveAndRender();
+        };
+      });
+    }
+
+    render();
+  })();
+</script>
+</body>
+</html>

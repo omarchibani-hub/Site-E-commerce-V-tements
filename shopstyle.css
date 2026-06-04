@@ -1,0 +1,210 @@
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  background: #0e0e0e;
+  color: #fff;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 60px;
+  margin-top: 40px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   HEADER & NAVIGATION
+========================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+}
+
+header h1 {
+  color: white;
+  margin-top: 0; 
+  font-size: 40px;
+}
+
+/* The Japanese Logo Text */
+header h1 span {
+  color: #9a000d; /* Dark red */
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Spaces out your cart, login, and signup buttons */
+}
+
+/* =========================
+   CART BADGE
+========================= */
+/* The Cart Badge Background & Text */
+span#cart-count {
+  font-size: 25px;
+  color: black; /* White text */
+  background-color: white; /* Black background */
+  padding: 8px 15px; /* Gives the background some breathing room */
+  border-radius: 8px; /* Rounds the corners */
+  font-weight: bold;
+  cursor: pointer; /* Changes the mouse to a pointing finger */
+  transition: background-color 0.3s, transform 0.2s; /* Smooth animation */
+}
+
+/* The Cart Hover Effect */
+span#cart-count:hover {
+  background-color: red; /* Turns red on hover */
+  transform: scale(1.1); /* Gives it a tiny pop effect */
+  color: black;
+}
+
+/* The Shopping Cart Image specifically inside the badge */
+span#cart-count img {
+  width: 25px; /* Change this number if the image is too big or too small */
+  vertical-align: middle; /* Keeps the image perfectly level with the number */
+  margin-right: 5px; /* Adds a tiny space between the image and the number */
+  /* filter: invert(1); <--- UNCOMMENT THIS LINE if your shoppingcart.png is black and you want to turn it white! */
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  padding: 10px 20px;
+  background-color: #ff0000;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  color: black;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+/* =========================
+   FILTER SECTION
+========================= */
+.filter {
+  margin-bottom: 30px;
+}
+
+.filter a {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  transition: 0.3s;
+  margin: 0 5px;
+}
+
+.filter a:hover, .filter a.active {
+  background: #ff0000;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+/* =========================
+   PRODUCTS SECTION
+========================= */
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  width: 280px;
+  padding: 18px;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.product-card h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.product-card p {
+  color: #ccc;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.product-card select {
+  width: 100%;
+  background-color: #0e0e0e;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.product-card button {
+  width: 100%;
+  padding: 10px;
+  background: #0e0e0e;
+  color: #fff;
+  font-weight: bold;
+  border: 1px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* This styles the cart image inside the "Add to Cart" buttons */
+.product-card button img {
+  vertical-align: middle;
+  width: 20px;
+  margin-left: 5px;
+  margin-bottom: 0;
+  display: inline-block;
+}
+
+.product-card button:hover {
+  background: red;
+  border-color: red;
+  box-shadow: 0 0 10px rgb(184, 0, 0);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  margin-top: 50px;
+  padding: 20px;
+  color: #777;
+  font-size: 90%;
+}
